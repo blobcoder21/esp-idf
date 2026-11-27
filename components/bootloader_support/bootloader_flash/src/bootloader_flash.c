@@ -949,6 +949,11 @@ static IRAM_ATTR bool is_xmc_chip_strict(uint32_t rdid)
         return false;
     }
 
+    // Experimental compatibility exception for JEDEC ID 0x207018
+    if (mfid == 0x70 && cpid == 0x18) {
+        return true;
+    }
+
     bool matched = false;
     if (mfid == 0x40) {
         if (cpid >= 0x13 && cpid <= 0x20) {
